@@ -1,8 +1,6 @@
 # Hensel Lifting and p-adic Toolkit
 
-A small Python library for Hensel lifting. It lifts roots and two-factor factorizations from mod `p` to the p-adic integers, and adds a few related tools: Newton polygons, p-adic expansions, Teichmüller lifts, square tests and Lifting the Exponent.
-
-The code is about 250 lines and uses only the standard library. This document is the theory behind it, with the algorithms stated precisely enough to check the code against.
+A small Python library for Hensel lifting. It lifts roots and two-factor factorizations from mod `p` to the p-adic integers, and adds a few related tools (Newton polygons, p-adic expansions, Teichmüller lifts, square tests and lifting the exponent_.
 
 ## Contents
 
