@@ -106,8 +106,7 @@ Exactness. Everything is exact integer arithmetic wise. `hensel_lift` evaluates 
 **Cost.** For a simple root (`k = 0`), reaching precision `N` takes about `ceil(log_2 N)` steps. Each step evaluates two polynomials of degree `d` on integers of size about `N log p` bits.
 
 ## 5. Worked examples
-
-All outputs below are from the shipped code.
+(All outputs below are from the shipped code)
 
 **Square root of 2 in Z_7.** Since `3^2 = 9 = 2 mod 7`, start at `a_0 = 3`:
 
@@ -161,13 +160,9 @@ Factor lifting. `x^2 - 2 = (x - 3)(x + 3) mod 7`, and the factors are coprime. L
 
 ## 7. Limitations
 
-- Single variable, single prime, integer coefficients.** Coefficients in `Z_p` known only to finite precision are not supported. There is no interval or precision tracking beyond the `p^N` modulus.
-- **Simple-root hypothesis.** `hensel_lift` refuses starting points where `v(f(a)) <= 2 v(f'(a))`. It does not search for deeper starting residues. `lifting_tree` helps you choose.
-- **Repeated roots** and roots in ramified or unramified extensions of `Q_p` are out of scope. Newton polygons only tell you their valuations.
-- **Factorization** is linear (one digit per step), for two factors. Multi-factor and quadratic lifting are straightforward extensions.
-- **Speed.** `lifting_tree` is brute force and exponential in `J`.
+There are some limitations here. Single variable, single prime, integer coefficients.** Coefficients in `Z_p` known only to finite precision are not supported. There is no interval or precision tracking beyond the `p^N` modulus. With the simple-root hypothesis `hensel_lift` refuses starting points where `v(f(a)) <= 2 v(f'(a))`. It does not search for deeper starting residues. `lifting_tree` helps you choose. Repeated roots  and roots in ramified or unramified extensions of `Q_p` are out of scope. Newton polygons only tell you their valuations. Additionally factorization is linear (one digit per step), for two factors. Multi-factor and quadratic lifting are straightforward extensions. Speed `lifting_tree` is brute force and exponential in `J`.
 
-## 8. Testing and contributing
+## 8. Testing 
 
 ```bash
 pip install pytest
