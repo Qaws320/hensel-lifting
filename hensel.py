@@ -41,7 +41,7 @@ def digits(a, p, N):
     return [(a // p**i) % p for i in range(N)]
 
 
-# ---------- 1. Hensel lifting of a root (Newton form) ----------
+# 1. Hensel lifting of a root (Newton form)
 
 def hensel_lift(c, p, a, N):
     """Lift a to a root of f mod p^N. Returns (root, trace).
@@ -75,7 +75,7 @@ def lifting_tree(c, p, J):
     return rows
 
 
-# ---------- 2. Newton polygon ----------
+# 2. Newton polygon 
 
 def newton_polygon(c, p):
     """Returns (multiplicity of root 0, [(count, valuation), ...]) over an algebraic closure of Q_p."""
@@ -91,7 +91,7 @@ def newton_polygon(c, p):
     return pts[0][0], segs
 
 
-# ---------- 3. Local structure of Q_p ----------
+# 3. Local structure of Q_p 
 
 def expansion(x, p, N):
     """x in Q nonzero -> (v, digits of the unit part, low to high)."""
@@ -128,8 +128,8 @@ def lte(x, y, n, p):
     return exact, (a + v(n, p) if (x - y) % p == 0 else None)
 
 
-# ---------- 4. Hensel factorization (lifting coprime factors) ----------
-# Internal polynomials are ascending coefficient lists.
+# 4. Hensel factorization (lifting coprime factors) 
+# Internal polynomials are ascending coefficient lists
 
 def _trim(a):
     while a and a[-1] == 0:
@@ -200,7 +200,7 @@ def hensel_factor(f, g, h, p, N):
     return g[::-1], h[::-1]
 
 
-# ---------- command line ----------
+# command line 
 
 def _poly(s):
     return [int(t) for t in s.replace(",", " ").split()]
