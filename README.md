@@ -137,7 +137,7 @@ j=5  roots=4  certified=4
 
 Starting at `a = 1` works because `v(1 - 17) = 4 > 2`. Starting at `a = 0` raises an error.
 
-**Factor lifting. `x^2 - 2 = (x - 3)(x + 3) mod 7`, and the factors are coprime. Lifting to `7^4` gives `x + 235` and `x + 2166`, so `r = 2166 mod 2401`, the same root that `hensel_lift` finds.
+Factor lifting. `x^2 - 2 = (x - 3)(x + 3) mod 7`, and the factors are coprime. Lifting to `7^4` gives `x + 235` and `x + 2166`, so `r = 2166 mod 2401`, the same root that `hensel_lift` finds.
 
 **Newton polygon.** `x^2 - 3` at `p = 3` gives one segment with two roots of valuation `1/2`, so the roots live in a ramified quadratic extension.
 
@@ -161,7 +161,7 @@ Starting at `a = 1` works because `v(1 - 17) = 4 > 2`. Starting at `a = 0` raise
 
 ## 7. Limitations
 
-- **Single variable, single prime, integer coefficients.** Coefficients in `Z_p` known only to finite precision are not supported. There is no interval or precision tracking beyond the `p^N` modulus.
+- Single variable, single prime, integer coefficients.** Coefficients in `Z_p` known only to finite precision are not supported. There is no interval or precision tracking beyond the `p^N` modulus.
 - **Simple-root hypothesis.** `hensel_lift` refuses starting points where `v(f(a)) <= 2 v(f'(a))`. It does not search for deeper starting residues. `lifting_tree` helps you choose.
 - **Repeated roots** and roots in ramified or unramified extensions of `Q_p` are out of scope. Newton polygons only tell you their valuations.
 - **Factorization** is linear (one digit per step), for two factors. Multi-factor and quadratic lifting are straightforward extensions.
@@ -193,4 +193,4 @@ Corrections are welcome. For a mathematical issue, please cite a reference or gi
 
 ## 10. License
 
-MIT License for the code (see `LICENSE`; This README may be reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+MIT License for the code (see `LICENSE`); This README may be reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
