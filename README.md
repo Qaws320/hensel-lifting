@@ -1,6 +1,6 @@
 # Hensel Lifting and p-adic Toolkit
 
-A small Python library for Hensel lifting. It lifts roots and two-factor factorizations from mod `p` to the p-adic integers, and adds a few related tools (Newton polygons, p-adic expansions, Teichmüller lifts, square tests and lifting the exponent_.
+A small Python library for Hensel lifting. It lifts roots and two-factor factorizations from mod `p` to the p-adic integers, and adds a few related tools (Newton polygons, p-adic expansions, Teichmüller lifts, square tests and lifting the exponent.
 
 ## Contents
 
@@ -37,13 +37,13 @@ from hensel import hensel_lift
 root, trace = hensel_lift([1, 0, -2], p=7, a=3, N=20)
 ```
 
-## 2. Background
+## 2. Some background
 
-**Valuation and absolute value.** Fix a prime `p`. For a nonzero integer `n`, `v_p(n)` is the exponent of the largest power of `p` dividing `n`, extended to `Q` by `v_p(a/b) = v_p(a) - v_p(b)` and `v_p(0) = +inf`. The p-adic absolute value is `|x|_p = p^(-v_p(x))`. It satisfies the strong triangle inequality `|x+y|_p <= max(|x|_p, |y|_p)`, with equality when the two absolute values differ. By Ostrowski's theorem, every nontrivial absolute value on `Q` is equivalent to the usual one or to some `|.|_p`.
+Valuation and absolute value. Fix a prime `p`. For a nonzero integer `n`, `v_p(n)` is the exponent of the largest power of `p` dividing `n`, extended to `Q` by `v_p(a/b) = v_p(a) - v_p(b)` and `v_p(0) = +inf`. The p-adic absolute value is `|x|_p = p^(-v_p(x))`. It satisfies the strong triangle inequality `|x+y|_p <= max(|x|_p, |y|_p)`, with equality when the two absolute values differ. By Ostrowski's theorem, every nontrivial absolute value on `Q` is equivalent to the usual one or to some `|.|_p`.
 
-**The p-adic numbers.** `Q_p` is the completion of `Q` under `|.|_p`. Its valuation ring is `Z_p = { x : |x|_p <= 1 }`, which can also be described as the inverse limit of `Z/p^n Z`. Every element of `Z_p` has a unique expansion `x = d_0 + d_1 p + d_2 p^2 + ...` with digits `0 <= d_i < p`. An element of `Q_p` is `p^v * u` with `u` a unit, that is, `u` is in `Z_p` and `u mod p != 0`. Units are exactly the invertible elements of `Z_p`.
+The p-adic numbers. `Q_p` is the completion of `Q` under `|.|_p`. Its valuation ring is `Z_p = { x : |x|_p <= 1 }`, which can also be described as the inverse limit of `Z/p^n Z`. Every element of `Z_p` has a unique expansion `x = d_0 + d_1 p + d_2 p^2 + ...` with digits `0 <= d_i < p`. An element of `Q_p` is `p^v * u` with `u` a unit, that is, `u` is in `Z_p` and `u mod p != 0`. Units are exactly the invertible elements of `Z_p`.
 
-**Why completeness matters.** A sequence `(a_n)` in `Q_p` converges if and only if `v_p(a_{n+1} - a_n) -> infinity`. This is far weaker than the real-number condition, and it is what makes Hensel's method so clean: Newton iteration produces a sequence whose consecutive differences become p-adically small, so it converges with no further estimates.
+Completeness. A sequence `(a_n)` in `Q_p` converges if and only if `v_p(a_{n+1} - a_n) -> infinity`. This is far weaker than the real-number condition, and it is what makes Hensel's method so clean: Newton iteration produces a sequence whose consecutive differences become p-adically small, so it converges with no further estimates.
 
 ## 3. Hensel's lemma
 
@@ -65,7 +65,7 @@ v(f(a_{n+1})) - 2k  >=  2 ( v(f(a_n)) - 2k ).
 
 The quantity `e_n = v(f(a_n)) - 2k` is the **excess**. It at least doubles at each step, so the number of correct digits roughly doubles. This is quadratic convergence, as in the real case. Throughout, `v(r - a_n) >= v(f(a_n)) - k`.
 
-**Proof sketch.** Set `t = f(a)/f'(a)`. Then `v(t) = v(f(a)) - k > k >= 0`, so `t` is in `Z_p` and `a_1 = a - t` is in `Z_p`. Taylor expansion over `Z_p` gives `f(a - t) = f(a) - t f'(a) + t^2 g = t^2 g` for some `g` in `Z_p`, so `v(f(a_1)) >= 2 v(t) = 2( v(f(a)) - k )`, which is the excess inequality. Also `f'(a - t) = f'(a) - t h` for some `h` in `Z_p`, and `v(t h) >= v(t) > k`, so by the strong triangle inequality `v(f'(a_1)) = k`. The hypotheses therefore hold again at `a_1`, and induction gives the whole sequence. Since `v(a_{n+1} - a_n) = v(f(a_n)) - k -> infinity`, the sequence is Cauchy, hence converges to some `r`, and `f(r) = 0` by continuity. For uniqueness, suppose `r != r'` are both roots within distance `> k` of `a`. Then `0 = f(r') - f(r) = (r' - r)( f'(r) + (r' - r) s )` with `s` in `Z_p`, and `v(f'(r)) = k` while `v((r'-r) s) > k`, so the bracket is nonzero, a contradiction. `QED`
+Proof. Set `t = f(a)/f'(a)`. Then `v(t) = v(f(a)) - k > k >= 0`, so `t` is in `Z_p` and `a_1 = a - t` is in `Z_p`. Taylor expansion over `Z_p` gives `f(a - t) = f(a) - t f'(a) + t^2 g = t^2 g` for some `g` in `Z_p`, so `v(f(a_1)) >= 2 v(t) = 2( v(f(a)) - k )`, which is the excess inequality. Also `f'(a - t) = f'(a) - t h` for some `h` in `Z_p`, and `v(t h) >= v(t) > k`, so by the strong triangle inequality `v(f'(a_1)) = k`. The hypotheses therefore hold again at `a_1`, and induction gives the whole sequence. Since `v(a_{n+1} - a_n) = v(f(a_n)) - k -> infinity`, the sequence is Cauchy, hence converges to some `r`, and `f(r) = 0` by continuity. For uniqueness, suppose `r != r'` are both roots within distance `> k` of `a`. Then `0 = f(r') - f(r) = (r' - r)( f'(r) + (r' - r) s )` with `s` in `Z_p`, and `v(f'(r)) = k` while `v((r'-r) s) > k`, so the bracket is nonzero, a contradiction. `QED`
 
 ### Corollary (the classical simple-root form)
 
@@ -77,13 +77,13 @@ Let `f` be in `Z_p[x]` and suppose `f = g_0 h_0 (mod p)` where `g_0` is monic an
 
 Theorem 1 is the case `g_0 = x - a_0`: coprimality with `h_0` is exactly `f'(a_0) != 0 mod p`.
 
-**Algorithm (linear lifting).** Compute `s, t` in `F_p[x]` with `s g_0 + t h_0 = 1`. Given `f = g h (mod p^k)`, put `e = (f - g h)/p^k mod p`. Divide `t e = q g_0 + r` with `deg r < deg g_0`. Then `g <- g + p^k r` and `h <- h + p^k (s e + q h_0)` satisfy `f = g h (mod p^{k+1})`. Each step gains one digit. A quadratic ("Newton") version doubles the precision per step and is standard in computer algebra (von zur Gathen and Gerhard, Ch. 15; Zassenhaus 1969). It is not implemented here, to keep the code short.
+Algorithm (linear lifting).** Compute `s, t` in `F_p[x]` with `s g_0 + t h_0 = 1`. Given `f = g h (mod p^k)`, put `e = (f - g h)/p^k mod p`. Divide `t e = q g_0 + r` with `deg r < deg g_0`. Then `g <- g + p^k r` and `h <- h + p^k (s e + q h_0)` satisfy `f = g h (mod p^{k+1})`. Each step gains one digit. A quadratic ("Newton") version doubles the precision per step and is standard in computer algebra (von zur Gathen and Gerhard, Ch. 15; Zassenhaus 1969). It is not implemented here, to keep the code short.
 
-### Where Hensel fails and what replaces it
+### Where Hensel fails and improvement
 
-When `v(f'(a))` is positive, the hypothesis `v(f(a)) > 2 v(f'(a))` can fail even though `f(a) = 0 mod p`. Examples:
+When `v(f'(a))` is positive, the hypothesis `v(f(a)) > 2 v(f'(a))` can fail even though `f(a) = 0 mod p`.   Here are some examples of this occuring:
 
-- `x^2 - 17` at `p = 2`: `f'(x) = 2x` is never a unit, so no residue mod `2` is certified. A root mod `8` is needed before `v(f(a)) = 3 > 2 v(f'(a)) = 2`. This is the famous "odd `u` is a square in `Z_2` iff `u = 1 mod 8`" criterion.
+-`x^2 - 17` at `p = 2`: `f'(x) = 2x` is never a unit, so no residue mod `2` is certified. A root mod `8` is needed before `v(f(a)) = 3 > 2 v(f'(a)) = 2`. This is the famous "odd `u` is a square in `Z_2` iff `u = 1 mod 8`" criterion.
 - Multiple roots mod `p`, such as `x^2` at `p` or `(x-1)^2 - p`, require a Newton polygon or a change of variables.
 
 `lifting_tree` makes the first case visible: it prints the number of roots mod `p^j` against the number that satisfy `2 v(f'(a)) < j`.
@@ -101,7 +101,7 @@ When `v(f'(a))` is positive, the hypothesis `v(f(a)) > 2 v(f'(a))` can fail even
 | `lte(x, y, n, p)` | Exact `v_p(x^n - y^n)` and the LTE prediction | Returns `None` for the prediction when the hypotheses fail. |
 | `hensel_factor(f, g, h, p, N)` | Linear lifting of a coprime factorization | Requires `g` monic and `gcd(g, h) = 1` mod `p`. |
 
-**Exactness.** Everything is exact integer arithmetic. `hensel_lift` evaluates `f` and `f'` at an integer representative of `a_n`, computes `f(a_n)/p^k` as an exact integer quotient, and inverts the unit part of `f'` modulo `p^N`. The stopping test `v(f(a_n)) >= N + k` guarantees that the output agrees with the true root `r` modulo `p^N`: the bound `v(r - a_n) >= v(f(a_n)) - k` gives `v(r - a_n) >= N`.
+Exactness. Everything is exact integer arithmetic wise. `hensel_lift` evaluates `f` and `f'` at an integer representative of `a_n`, computes `f(a_n)/p^k` as an exact integer quotient, and inverts the unit part of `f'` modulo `p^N`. The stopping test `v(f(a_n)) >= N + k` guarantees that the output agrees with the true root `r` modulo `p^N`: the bound `v(r - a_n) >= v(f(a_n)) - k` gives `v(r - a_n) >= N`.
 
 **Cost.** For a simple root (`k = 0`), reaching precision `N` takes about `ceil(log_2 N)` steps. Each step evaluates two polynomials of degree `d` on integers of size about `N log p` bits.
 
@@ -137,7 +137,7 @@ j=5  roots=4  certified=4
 
 Starting at `a = 1` works because `v(1 - 17) = 4 > 2`. Starting at `a = 0` raises an error.
 
-**Factor lifting.** `x^2 - 2 = (x - 3)(x + 3) mod 7`, and the factors are coprime. Lifting to `7^4` gives `x + 235` and `x + 2166`, so `r = 2166 mod 2401`, the same root that `hensel_lift` finds.
+**Factor lifting. `x^2 - 2 = (x - 3)(x + 3) mod 7`, and the factors are coprime. Lifting to `7^4` gives `x + 235` and `x + 2166`, so `r = 2166 mod 2401`, the same root that `hensel_lift` finds.
 
 **Newton polygon.** `x^2 - 3` at `p = 3` gives one segment with two roots of valuation `1/2`, so the roots live in a ramified quadratic extension.
 
@@ -193,4 +193,4 @@ Corrections are welcome. For a mathematical issue, please cite a reference or gi
 
 ## 10. License
 
-MIT License for the code (see `LICENSE`; replace the placeholder name with your username). This README may be reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+MIT License for the code (see `LICENSE`; This README may be reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
