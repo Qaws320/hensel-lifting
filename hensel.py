@@ -1,7 +1,3 @@
-"""hensel.py: Hensel lifting and elementary p-adic tools. Pure Python, exact integers.
-
-Polynomials are integer lists, highest degree first: x^2 - 2 is [1, 0, -2].
-"""
 import sys
 from fractions import Fraction
 from math import inf, isqrt
@@ -41,7 +37,7 @@ def digits(a, p, N):
     return [(a // p**i) % p for i in range(N)]
 
 
-# 1. Hensel lifting of a root (Newton form)
+#1. Hensel lifting of a root (Newton form)
 
 def hensel_lift(c, p, a, N):
     """Lift a to a root of f mod p^N. Returns (root, trace).
